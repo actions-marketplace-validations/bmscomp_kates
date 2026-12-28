@@ -15,16 +15,16 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
-        <quarkus.platform.version>3.40.1.2</quarkus.platform.version>
+        <quarkus.platform.version>4.0.2.1</quarkus.platform.version>
         <surefire-plugin.version>3.6.1</surefire-plugin.version>
         <!-- 2026-11-14: the BOM does not manage at.yawk.lz4 and kafka-clients 4.2.1 brings 1.10.1;
              fixes up to GHSA-mcr4-qmvw-px4g (CVE-2026-106451) need 1.11.4 or later. -->
-        <lz4.version>1.14.0</lz4.version>
+        <lz4.version>1.16.0</lz4.version>
         <!-- 2026-11-14: the BOM brings 1.5.7-16; no advisory, kept so the resolved version does not go down. -->
-        <zstd.version>1.5.7-28</zstd.version>
+        <zstd.version>1.6.0-1</zstd.version>
         <!-- 2026-11-14: Apache Ratis for the members' quorum (plans J1/J2); the BOM does not manage it. -->
         <ratis.version>3.3.1</ratis.version>
-        <spotless.version>3.11.0</spotless.version>
+        <spotless.version>3.12.0</spotless.version>
         <palantir-format.version>2.89.0</palantir-format.version>
     </properties>
 
@@ -228,7 +228,7 @@
             <artifactId>cron-utils</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.fasterxml.jackson.dataformat</groupId>
+            <groupId>tools.jackson.dataformat</groupId>
             <artifactId>jackson-dataformat-yaml</artifactId>
         </dependency>
 
@@ -284,7 +284,7 @@
              fails emitter injection at boot when no broker is present). -->
         <dependency>
             <groupId>io.smallrye.reactive</groupId>
-            <artifactId>smallrye-reactive-messaging-in-memory</artifactId>
+            <artifactId>smallrye-reactive-messaging-testing</artifactId>
             <scope>test</scope>
         </dependency>
         <!-- Integration tests (*IT under failsafe) run against real Postgres
